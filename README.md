@@ -5,9 +5,10 @@ Artifact package for the paper:
 > **Traceability in the Generation Loop: Relational Modeling and Feedback Revision for Repository-Level Code Generation**
 
 This package contains the prompt templates, the deterministic coverage/iteration rules, the task
-lists, the RQ1 result tables and figures, and the core reference implementation used for the main
-pipeline. It is an inspection package rather than a full experiment archive: per-task run
-directories, intermediate graphs, predictions and evaluation verdicts are not included.
+lists, the summary result tables and figure (main comparison and component ablation), and the core
+reference implementation used for the pipeline. It is an inspection package rather than a full
+experiment archive: per-task run directories, intermediate graphs, predictions and evaluation
+verdicts are not included.
 
 ---
 
@@ -20,10 +21,10 @@ TraceRepair/
 ├── prompts/                       # 7 prompt templates (one per LLM stage)
 ├── method/                        # deterministic coverage, iteration/termination, LLM call sites
 ├── data/                          # task lists: 300 / 60 / 20
-├── RQ1/                           # RQ1 result tables and figure
-│   ├── rq1_main_results.csv
-│   ├── rq1_ablation.csv
-│   └── figures/fig_rq1_pass1.{png,pdf}
+├── results/                       # summary result tables (main & ablation) and figure
+│   ├── main_results.csv
+│   ├── ablation.csv
+│   └── figures/fig_pass1.{png,pdf}
 └── code/
     ├── README.md
     ├── common/                    # deterministic graph/coverage modules and unit tests
@@ -39,12 +40,12 @@ TraceRepair/
 | `prompts/` | The seven prompt templates used by the pipeline, with call site, inputs, outputs and prohibitions of each. |
 | `method/` | Deterministic coverage states (`DIRECT` / `PATH` / `UNCOVERED` / `NO_NODE`), witness paths and clue ranking; iteration, round budget and termination rules; per-stage LLM call sites. |
 | `data/` | Task lists: the 300-task SWE-bench Lite pool, a 60-task stratified sample, and the 20-task official-harness re-check. |
-| `RQ1/` | Pass@1 of TRACE-REPAIR and five comparison configurations on the same 300 tasks; component-ablation results; the RQ1 figure. |
-| `code/` | Core implementation: deterministic graph processing (no LLM calls) and the main pipeline with its batch driver and official SWE-bench grader. |
+| `results/` | Main Pass@1 comparison on the 300 SWE-bench Lite tasks (`main_results.csv`, RQ1), component-ablation results (`ablation.csv`, RQ3), and the Pass@1 comparison figure (`figures/fig_pass1.{png,pdf}`). |
+| `code/` | Core implementation: deterministic graph processing (`common/`), main pipeline with batch driver and official grader (`rq1/`), human-evaluation protocol (`rq2/`), and variant builders / paired analysis (`rq3/`). |
 
-### RQ1 result files
+### Result files
 
-`RQ1/rq1_main_results.csv` reports the main comparison (`paper 4.3.1 table` source column):
+`results/main_results.csv` reports the main comparison (`paper 4.3.1 table` source column):
 
 | Configuration | Pass@1 |
 |---|---|
@@ -59,7 +60,7 @@ TraceRepair/
 The CSV also carries the 60-task stratified sample (30/60 resolved) and the 20-task
 official-harness re-check (20/20 patches applied, 11/20 full `FAIL_TO_PASS`, 9/20 resolved).
 
-`RQ1/rq1_ablation.csv` reports the component ablation on the 300-task setting:
+`results/ablation.csv` reports the component ablation on the 300-task setting (paper §4.5, RQ3):
 Complete 62.33, Without Issue Graph 60.00, Without Patch Graph 59.67,
 Without cross-graph mapping 56.00.
 
@@ -87,10 +88,10 @@ python code/rq1/batch_experiment.py --variant b --tasks data/swebench_lite_300_t
 
 ## 5. Scope
 
-The artifact is intended for inspecting the prompts, the deterministic rules and the RQ1 result
-summaries. Exact model outputs may vary across time because the pipeline relies on hosted LLM APIs.
-Human-evaluation annotation data and the extension-experiment result tables are not part of this
-package.
+The artifact is intended for inspecting the prompts, the deterministic rules, the code, and the
+reported main and ablation result summaries. Exact model outputs may vary across time because the
+pipeline relies on hosted LLM APIs. Per-task annotation records and exploratory extension tables
+are not part of this package.
 
 ## 6. Citation
 
