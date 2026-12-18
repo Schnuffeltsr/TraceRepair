@@ -56,3 +56,20 @@ python code/rq1/batch_experiment.py --variant b --tasks data/swebench_lite_300_t
 # Run paired variants / component ablations
 python code/rq1/batch_experiment.py --variants baseline,b,wo_issue,wo_patch,wo_mapping --tasks data/subset_20_tasks.txt
 ```
+
+## `rq2/` — Human Evaluation
+
+RQ2 was assessed by manual annotation; no automation script produced the reported percentages.
+`code/rq2/README.md` describes the annotation unit and denominators. The per-task annotation table
+is not part of this package.
+
+## `rq3/` — Variant Builders & Paired Analysis
+
+| File | Role |
+|---|---|
+| `make_variant_b.py` | Generates the B variant of the pipeline with the deterministic graph-refinement hooks (graph repair, coverage, clue ranking). |
+| `make_variant_mf.py` | Generates the minimal multi-file variant from the same pipeline. |
+| `analyze_pairing.py` | Paired baseline-vs-B analysis from `runs/` report files, with failure attribution. |
+
+These three helper scripts assume a local experiment tree (paths are set inside the scripts and can
+be pointed at your own copy).

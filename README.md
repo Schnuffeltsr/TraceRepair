@@ -27,7 +27,9 @@ TraceRepair/
 └── code/
     ├── README.md
     ├── common/                    # deterministic graph/coverage modules and unit tests
-    └── rq1/                       # main pipeline, batch driver, official grader
+    ├── rq1/                       # main pipeline, batch driver, official grader
+    ├── rq2/                       # human-evaluation protocol (README)
+    └── rq3/                       # variant builders and paired analysis
 ```
 
 ## 2. Contents
@@ -87,8 +89,8 @@ python code/rq1/batch_experiment.py --variant b --tasks data/swebench_lite_300_t
 
 The artifact is intended for inspecting the prompts, the deterministic rules and the RQ1 result
 summaries. Exact model outputs may vary across time because the pipeline relies on hosted LLM APIs.
-Human-evaluation annotation data and the extension-experiment scripts and results are not part of
-this package.
+Human-evaluation annotation data and the extension-experiment result tables are not part of this
+package.
 
 ## 6. Citation
 
