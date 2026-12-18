@@ -67,9 +67,12 @@ is not part of this package.
 
 | File | Role |
 |---|---|
-| `make_variant_b.py` | Generates the B variant of the pipeline with the deterministic graph-refinement hooks (graph repair, coverage, clue ranking). |
-| `make_variant_mf.py` | Generates the minimal multi-file variant from the same pipeline. |
-| `analyze_pairing.py` | Paired baseline-vs-B analysis from `runs/` report files, with failure attribution. |
+| `make_variant_b.py` | Verifies or instruments the deterministic graph-refinement hooks (`TRACE_GRAPH_REFINE` / `TRACE_USE_ALIAS`). |
+| `make_variant_mf.py` | Generates `work/trace_repair_mf.py` from `code/rq1/trace_repair_b.py` without modifying the source file, enforcing allowlist scope trimming and ITT accounting. |
+| `analyze_pairing.py` | Computes consistent paired 2×2 contingency tables and exact two-sided McNemar tests separately for `resolved` (primary metric) and `F2P full pass` (auxiliary metric), plus failure attribution. |
 
-These three helper scripts assume a local experiment tree (paths are set inside the scripts and can
-be pointed at your own copy).
+```bash
+python code/rq3/make_variant_b.py
+python code/rq3/make_variant_mf.py
+python code/rq3/analyze_pairing.py --runs work/runs --reference baseline
+```

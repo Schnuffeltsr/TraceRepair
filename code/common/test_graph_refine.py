@@ -15,13 +15,14 @@ from pathlib import Path
 
 COMMON_DIR = Path(__file__).resolve().parent
 CODE_DIR = COMMON_DIR.parent
-RQ1_DIR = CODE_DIR / "rq1"
-for _p in (str(COMMON_DIR),):
+RQ3_DIR = CODE_DIR / "rq3"
+for _p in (str(COMMON_DIR), str(RQ3_DIR)):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
 import networkx as nx
 from graph_refine import build_alias, format_for_prompt, issue_coverage, rank_clues, refine_graph
+from analyze_pairing import mcnemar_exact_two_sided, paired_table
 
 
 class TestGraphRefine(unittest.TestCase):
@@ -103,6 +104,28 @@ class TestGraphRefine(unittest.TestCase):
         cov_alias = issue_coverage(E_r, G_c, alias)
         self.assertEqual(cov_alias[0]["status"], "DIRECT")
         self.assertTrue(cov_alias[0]["aliased"])
+
+    def test_paired_table_invariants(self) -> None:
+        insts = ["t1", "t2", "t3", "t4", "t5"]
+        by = {
+            ("t1", "baseline"): {"resolved": True},
+            ("t1", "b"): {"resolved": True},
+            ("t2", "baseline"): {"resolved": True},
+            ("t2", "b"): {"resolved": False},
+            ("t3", "baseline"): {"resolved": True},
+            ("t3", "b"): {"resolved": False},
+            ("t4", "baseline"): {"resolved": True},
+            ("t4", "b"): {"resolved": False},
+            ("t5", "baseline"): {"resolved": False},
+            ("t5", "b"): {"resolved": False},
+        }
+        t = paired_table(insts, by, "baseline", "b", lambda r: r["resolved"])
+        self.assertEqual(t["n"], 5)
+        self.assertEqual(t["ref_total"], 4)
+        self.assertEqual(t["alt_total"], 1)
+        self.assertEqual((t["both"], t["ref_only"], t["alt_only"], t["neither"]), (1, 3, 0, 1))
+        self.assertAlmostEqual(t["p_value"], 0.25, places=6)
+        self.assertAlmostEqual(mcnemar_exact_two_sided(3, 0), 0.25, places=6)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
