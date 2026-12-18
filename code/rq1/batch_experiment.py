@@ -55,7 +55,6 @@ DATASET = WORK_DIR / "swe_lite_test.parquet"
 GRADER_SCRIPT = RQ1_DIR / "official_grade.py"
 
 BASE_PIPELINE = RQ1_DIR / "trace_repair_b.py"
-MF_PIPELINE = WORK_DIR / "trace_repair_mf.py"
 
 # Variant definitions: script path + environment flags (single source of truth)
 VARIANT_CONFIGS: dict[str, tuple[Path, dict[str, str]]] = {
@@ -66,7 +65,6 @@ VARIANT_CONFIGS: dict[str, tuple[Path, dict[str, str]]] = {
     "wo_issue": (BASE_PIPELINE, {"TRACE_GRAPH_REFINE": "1", "TRACE_USE_ISSUE_GRAPH": "0"}),
     "wo_patch": (BASE_PIPELINE, {"TRACE_GRAPH_REFINE": "1", "TRACE_USE_PATCH_GRAPH": "0"}),
     "wo_mapping": (BASE_PIPELINE, {"TRACE_GRAPH_REFINE": "1", "TRACE_USE_MAPPING": "0"}),
-    "mf": (MF_PIPELINE, {"TRACE_GRAPH_REFINE": "0", "TRACE_MF": "1"}),
 }
 
 PILOT = ["psf__requests-1963", "psf__requests-2148", "psf__requests-2317", "psf__requests-2674"]
@@ -570,13 +568,11 @@ def main() -> None:
     )
     a = ap.parse_args()
 
-    global WORK_DIR, RUNS, DATASET, PURGE_IMAGE, MF_PIPELINE
+    global WORK_DIR, RUNS, DATASET, PURGE_IMAGE
     if a.work_dir:
         WORK_DIR = Path(a.work_dir).resolve()
         RUNS = WORK_DIR / "runs"
         DATASET = WORK_DIR / "swe_lite_test.parquet"
-        MF_PIPELINE = WORK_DIR / "trace_repair_mf.py"
-        VARIANT_CONFIGS["mf"] = (MF_PIPELINE, {"TRACE_GRAPH_REFINE": "0", "TRACE_MF": "1"})
     PURGE_IMAGE = bool(a.purge_image)
     if a.dataset:
         DATASET = Path(a.dataset)

@@ -34,9 +34,7 @@ dry-runs without Docker (writes the prediction JSON without triggering synthetic
 |---|---|
 | `graph_refine.py` | Deterministic graph processing and four-state coverage (`DIRECT` / `PATH` / `UNCOVERED` / `NO_NODE`), shortest witness path, clue ranking, alias normalization, and graph normalization (self-loops, cycles, transitive reduction). No LLM calls. |
 | `test_graph_refine.py` | Deterministic unit tests verifying `graph_refine.py` and the worked fixture in `method/coverage_states.md`. Requires no LLM or Docker. |
-| `repograph.py` | Repository-structure graph: file-level import relations and symbol index built via AST. Deterministic and cacheable. |
-| `testloc.py` | Diagnostic oracle-bound module: recovers candidate files from `FAIL_TO_PASS` test IDs; it reads held-out test identifiers and must not be used as a benchmark solver. |
-| `multifile_min.py` | Minimal multi-file helper functions (candidate selection, multi-file diff prompt assembly, diff merging, scope checking). |
+| `multifile_min.py` | Diff utility helpers (including `import_smoke_targets` used by `batch_experiment.py`, plus diff merging and scope-checking helpers). |
 
 ## `rq1/` — Main Pipeline & Batch Evaluation
 

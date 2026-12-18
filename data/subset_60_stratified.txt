@@ -1,8 +1,7 @@
 # 60-task stratified sample (20 easy / 20 medium / 20 hard)
 #
-# Provenance: the project's experiment tree, trace_run/tiers60_ids.txt and
-#   trace_run/tiers60_清单.md (same 60 instances, same order).
-# Tier assignment is from trace_run/tiers60_清单.md: difficulty score = changed lines +
+# Provenance: stratified 60-task sample drawn from SWE-bench Lite (20 easy / 20 medium / 20 hard).
+# Tier assignment: difficulty score = changed lines +
 #   FAIL_TO_PASS count + issue length, split into three equal blocks
 #   (score 6.3-15.5 easy / 15.6-25.6 medium / 25.7-735.5 hard).
 # Paper result: 30/60 resolved under the official harness. The sample over-represents
